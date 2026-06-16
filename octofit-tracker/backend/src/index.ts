@@ -1,5 +1,5 @@
 import express from 'express';
-import { connectDatabase } from './config/database.js';
+import { connectDatabase, mongoUri } from './config/database.js';
 import { User } from './models/user.js';
 import { Team } from './models/team.js';
 import { Activity } from './models/activity.js';
@@ -10,7 +10,7 @@ const app = express();
 const port = Number(process.env.PORT ?? 8000);
 const codespaceName = process.env.CODESPACE_NAME;
 const apiBaseUrl = codespaceName
-  ? `https://${codespaceName}-8000.githubpreview.dev`
+  ? `https://${codespaceName}-8000.app.github.dev`
   : `http://localhost:${port}`;
 
 app.use(express.json());
@@ -48,7 +48,7 @@ app.get('/api/workouts/', async (_req, res) => {
   res.json({ workouts });
 });
 
-mongoose.connect(mongoUri)
+connectDatabase()
   .then(() => {
     console.log('Connected to MongoDB:', mongoUri);
     console.log('API base URL:', apiBaseUrl);
