@@ -1,5 +1,5 @@
 import express from 'express';
-import mongoose from 'mongoose';
+import { connectDatabase } from './config/database.js';
 import { User } from './models/user.js';
 import { Team } from './models/team.js';
 import { Activity } from './models/activity.js';
@@ -12,8 +12,6 @@ const codespaceName = process.env.CODESPACE_NAME;
 const apiBaseUrl = codespaceName
   ? `https://${codespaceName}-8000.githubpreview.dev`
   : `http://localhost:${port}`;
-
-const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/octofit_db';
 
 app.use(express.json());
 
